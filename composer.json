@@ -27,6 +27,11 @@
             "Shiplico\\Shopware\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Shiplico\\Shopware\\Tests\\": "tests/"
+        }
+    },
     "extra": {
         "shopware-plugin-class": "Shiplico\\Shopware\\ShiplicoShopware",
         "plugin-icon": "src/Resources/config/plugin.png",
