@@ -1,0 +1,3 @@
+shiplico:
+    resource: ../../Controller/
+    type: attribute

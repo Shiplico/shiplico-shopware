@@ -11,3 +11,7 @@ services:
             - ../../Resources
             - ../../Settings/ConnectionException.php
             - ../../ShiplicoShopware.php
+
+    Shiplico\Shopware\Controller\:
+        resource: ../../Controller/
+        public: true
