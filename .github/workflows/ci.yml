@@ -35,6 +35,9 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: gd, intl, pdo_mysql, zip
           coverage: none
+      # A push on stable tests with the published SDK, like a shop does.
       - run: bin/install-shop.sh /tmp/shop ${{ matrix.shopware }}
+        env:
+          SDK_BRANCH: ${{ github.ref != 'refs/heads/stable' && 'main' || '' }}
       - run: /tmp/shop/vendor/bin/phpunit
       - run: /tmp/shop/vendor/bin/phpstan analyse --no-progress --autoload-file /tmp/shop/vendor/autoload.php
