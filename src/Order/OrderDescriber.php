@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Shiplico\Shopware\Order;
+
+use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
+use Shopware\Core\Checkout\Order\OrderEntity;
+use Shopware\Core\Framework\Context;
+
+/**
+ * Describes an order of Shopware in the format of the API of Shiplico.
+ */
+final readonly class OrderDescriber
+{
+    /**
+     * @return array{reference: string, ...}
+     */
+    public function describe(OrderEntity $order, OrderDeliveryEntity $delivery, Context $context): array
+    {
+        return array_filter([
+            'reference' => (string) $order->getOrderNumber(),
+            'deliveryMode' => (string) $delivery->getShippingMethod()?->getTranslation('name'),
+            'placedAt' => $order->getOrderDateTime()->format(\DATE_ATOM),
+        ], static fn (mixed $value): bool => $value !== null);
+    }
+}
