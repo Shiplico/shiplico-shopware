@@ -16,12 +16,6 @@
         "shiplico/shiplico-sdk-php": "^0.1",
         "shopware/core": "~6.7.0"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Shiplico/shiplico-sdk-php"
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Shiplico\\Shopware\\": "src/"
