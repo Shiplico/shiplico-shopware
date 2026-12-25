@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace Shiplico\Shopware\Controller;
 
 use Shiplico\Exception\SignatureVerificationException;
+use Shiplico\Shopware\Message\ShipOrder;
 use Shiplico\Shopware\Settings\Settings;
 use Shiplico\Webhook;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final readonly class WebhookController
 {
     public function __construct(
         private Settings $settings,
+        private MessageBusInterface $bus,
     ) {
     }
 
@@ -34,9 +37,15 @@ final readonly class WebhookController
         $headers = $request->headers->all();
 
         try {
-            Webhook::constructEvent($request->getContent(), $headers, $this->settings->webhookSecret($salesChannelId));
+            $event = Webhook::constructEvent($request->getContent(), $headers, $this->settings->webhookSecret($salesChannelId));
         } catch (SignatureVerificationException) {
             return new Response(status: Response::HTTP_UNAUTHORIZED);
+        }
+
+        $parcel = $event->data;
+        // The number of a specimen does not exist at the carrier.
+        if ($event->type === 'label.created' && !$parcel['simulated'] && !$parcel['isReturn'] && $parcel['trackingNumber'] !== null) {
+            $this->bus->dispatch(new ShipOrder($parcel['order']['id'], $parcel['order']['reference'], $parcel['trackingNumber']));
         }
 
         return new Response(status: Response::HTTP_NO_CONTENT);
