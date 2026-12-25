@@ -24,15 +24,19 @@
         "shopware-plugin-class": "Shiplico\\Shopware\\ShiplicoShopware",
         "plugin-icon": "src/Resources/config/plugin.png",
         "label": {
+            "de-DE": "Shiplico",
             "en-GB": "Shiplico"
         },
         "description": {
+            "de-DE": "Sendet die bezahlten Bestellungen an Shiplico und trägt die Sendungsnummern ein.",
             "en-GB": "Sends the paid orders to Shiplico and writes the tracking numbers in them."
         },
         "manufacturerLink": {
+            "de-DE": "https://github.com/Shiplico",
             "en-GB": "https://github.com/Shiplico"
         },
         "supportLink": {
+            "de-DE": "https://github.com/Shiplico/shiplico-shopware/issues",
             "en-GB": "https://github.com/Shiplico/shiplico-shopware/issues"
         }
     },

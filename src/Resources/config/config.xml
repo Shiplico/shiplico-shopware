@@ -3,10 +3,13 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
         <title>Connection</title>
+        <title lang="de-DE">Verbindung</title>
         <input-field type="password">
             <name>apiKey</name>
             <label>API key</label>
+            <label lang="de-DE">API-Schlüssel</label>
             <helpText>In Shiplico, open "API keys" and create a key for this shop only.</helpText>
+            <helpText lang="de-DE">Öffnen Sie in Shiplico "API keys" und erstellen Sie einen Schlüssel nur für diesen Shop.</helpText>
         </input-field>
     </card>
 </config>
