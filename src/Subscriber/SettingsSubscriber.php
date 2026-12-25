@@ -10,16 +10,23 @@ use Shiplico\Shopware\Settings\ClientFactory;
 use Shiplico\Shopware\Settings\ConnectionException;
 use Shiplico\Shopware\Settings\Settings;
 use Shopware\Core\System\SystemConfig\Event\BeforeSystemConfigMultipleChangedEvent;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
- * Checks the key when the merchant saves it.
+ * Checks the key when the merchant saves it, then asks Shiplico to send the tracking numbers to this shop.
  */
 #[AsEventListener]
 final readonly class SettingsSubscriber
 {
+    private const EVENTS = ['label.created'];
+
     public function __construct(
         private ClientFactory $clients,
+        private UrlGeneratorInterface $urls,
+        #[Autowire('%env(APP_URL)%')]
+        private string $shopUrl,
     ) {
     }
 
@@ -31,14 +38,27 @@ final readonly class SettingsSubscriber
         }
 
         try {
-            $this->connect($this->clients->create(trim($key)));
+            $this->connect($event, $this->clients->create(trim($key)));
         } catch (ExceptionInterface $exception) {
             throw ConnectionException::because($exception);
         }
     }
 
-    private function connect(ShiplicoClient $shiplico): void
+    private function connect(BeforeSystemConfigMultipleChangedEvent $event, ShiplicoClient $shiplico): void
     {
-        $shiplico->webhookEndpoints->list();
+        // Shiplico refuses an address without encryption, such as the one of a shop in development.
+        if (!str_starts_with($this->shopUrl, 'https://')) {
+            $shiplico->webhookEndpoints->list();
+
+            return;
+        }
+
+        $salesChannelId = $event->getSalesChannelId();
+        $path = $this->urls->generate('api.action.shiplico.webhook', ['salesChannelId' => $salesChannelId]);
+        $endpoint = ['url' => rtrim($this->shopUrl, '/') . $path, 'events' => self::EVENTS];
+
+        $created = $shiplico->webhookEndpoints->create($endpoint);
+        $event->setValue(Settings::WEBHOOK_ID, $created->id);
+        $event->setValue(Settings::WEBHOOK_SECRET, $created->secret);
     }
 }
