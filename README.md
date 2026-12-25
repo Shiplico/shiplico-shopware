@@ -20,3 +20,12 @@ This Shopware 6 plugin sends the paid orders of your shop to [Shiplico](https://
 5. Open the configuration of the plugin, paste the key, then save.
 
 The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop. If a sales channel has its own shop in Shiplico, choose this sales channel in the configuration and give its key.
+
+## How it works
+
+1. The payment of an order gets the status **Paid**. The plugin puts the order in the queue of Shopware, so the checkout never waits for Shiplico.
+2. The worker of your shop sends the order. If Shiplico does not answer, the plugin tries again every 30 minutes.
+3. Shiplico shows what is missing in the order, such as a phone number. You correct the address in the administration, and the plugin sends the order again.
+4. You create the label in Shiplico. The plugin writes the tracking number and gives the delivery the status **Shipped**. The [flows](https://docs.shopware.com/en/shopware-6-en/settings/shop/flow-builder) of your shop tell the buyer.
+
+A digital product is not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop. If an order leaves in several parcels, only the first number goes to Shopware.
