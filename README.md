@@ -50,3 +50,7 @@ final class PickupPointListener
 ```
 
 `pickupPoint` has six digits. `pickupNetwork` is `colissimo` or `mondial_relay`. The listener can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
+
+## Uninstallation
+
+Uninstall the plugin and delete its data. The plugin then deletes the address that received the tracking numbers.
