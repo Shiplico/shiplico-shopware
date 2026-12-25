@@ -22,6 +22,7 @@
     },
     "extra": {
         "shopware-plugin-class": "Shiplico\\Shopware\\ShiplicoShopware",
+        "plugin-icon": "src/Resources/config/plugin.png",
         "label": {
             "en-GB": "Shiplico"
         },
