@@ -4,8 +4,34 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware;
 
+use Shiplico\Exception\ExceptionInterface;
+use Shiplico\ShiplicoClient;
+use Shiplico\Shopware\Settings\Settings;
 use Shopware\Core\Framework\Plugin;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 
 final class ShiplicoShopware extends Plugin
 {
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        parent::uninstall($uninstallContext);
+
+        $config = $this->container?->get(SystemConfigService::class);
+        if ($uninstallContext->keepUserData() || !$config instanceof SystemConfigService) {
+            return;
+        }
+
+        $key = $config->getString(Settings::API_KEY);
+        $endpointId = $config->getString(Settings::WEBHOOK_ID);
+        if ($key === '' || $endpointId === '') {
+            return;
+        }
+
+        try {
+            (new ShiplicoClient($key))->webhookEndpoints->delete($endpointId);
+        } catch (ExceptionInterface) {
+            // The merchant can delete the address in Shiplico.
+        }
+    }
 }
