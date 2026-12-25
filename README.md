@@ -54,3 +54,32 @@ final class PickupPointListener
 ## Uninstallation
 
 Uninstall the plugin and delete its data. The plugin then deletes the address that received the tracking numbers.
+
+## Development
+
+The tests need a Shopware project and a MySQL database. The first command creates the project:
+
+```bash
+bin/install-shop.sh /tmp/shop 6.7.17.1
+export PROJECT_ROOT=/tmp/shop DATABASE_URL=mysql://root:root@127.0.0.1/shopware
+/tmp/shop/vendor/bin/phpunit
+/tmp/shop/vendor/bin/phpstan analyse --autoload-file /tmp/shop/vendor/autoload.php
+```
+
+Build the archive that the administration imports:
+
+```bash
+bin/package.sh
+```
+
+### Release
+
+The commits follow [Conventional Commits](https://www.conventionalcommits.org/). To publish a version, merge `main` into `stable`:
+
+```bash
+git switch stable
+git merge main
+git push
+```
+
+GitHub runs the tests, then chooses the number from the commits: `fix` changes `0.0.1`, `feat` changes `0.1.0`, and `feat!` changes `1.0.0`. It writes the changelog and creates the release.
