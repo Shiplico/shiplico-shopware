@@ -13,8 +13,15 @@
     ],
     "require": {
         "php": ">=8.2",
+        "shiplico/shiplico-php": "^0.1",
         "shopware/core": "~6.7.0"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Shiplico/shiplico-php"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "Shiplico\\Shopware\\": "src/"
