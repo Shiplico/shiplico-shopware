@@ -1,0 +1,10 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    Shiplico\Shopware\:
+        resource: ../../
+        exclude:
+            - ../../Resources
+            - ../../ShiplicoShopware.php
