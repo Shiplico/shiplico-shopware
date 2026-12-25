@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', shopware: '6.7.0.1' }
+          - { php: '8.4', shopware: '6.7.17.1' }
+    services:
+      database:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=5s --health-retries=10
+    env:
+      DATABASE_URL: mysql://root:root@127.0.0.1/shopware
+      PROJECT_ROOT: /tmp/shop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, intl, pdo_mysql, zip
+          coverage: none
+      - run: bin/install-shop.sh /tmp/shop ${{ matrix.shopware }}
+      - run: /tmp/shop/vendor/bin/phpunit
+      - run: /tmp/shop/vendor/bin/phpstan analyse --no-progress --autoload-file /tmp/shop/vendor/autoload.php
