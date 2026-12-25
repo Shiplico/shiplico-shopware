@@ -11,6 +11,11 @@ use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 
+// The archive that the administration imports contains the libraries.
+if (is_file(\dirname(__DIR__) . '/vendor/autoload.php')) {
+    require_once \dirname(__DIR__) . '/vendor/autoload.php';
+}
+
 final class ShiplicoShopware extends Plugin
 {
     public function uninstall(UninstallContext $uninstallContext): void
