@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware\MessageHandler;
 
+use Shiplico\Exception\ConflictException;
 use Shiplico\Shopware\Message\SendOrder;
 use Shiplico\Shopware\Order\OrderDescriber;
 use Shiplico\Shopware\Order\OrderReader;
@@ -37,6 +38,10 @@ final readonly class SendOrderHandler
             return;
         }
 
-        $this->clients->create($key)->orders->send($order->getId(), $this->describer->describe($order, $delivery, $context));
+        try {
+            $this->clients->create($key)->orders->send($order->getId(), $this->describer->describe($order, $delivery, $context));
+        } catch (ConflictException) {
+            // The order is in a batch or has a label in Shiplico, so the change comes too late.
+        }
     }
 }
