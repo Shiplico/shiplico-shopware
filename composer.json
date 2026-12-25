@@ -1,0 +1,45 @@
+{
+    "name": "shiplico/shiplico-shopware",
+    "description": "Shopware plugin that sends the orders to Shiplico and writes the tracking numbers in them",
+    "version": "0.1.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "keywords": ["shopware", "shiplico", "shipping", "tracking"],
+    "authors": [
+        {
+            "name": "Shiplico",
+            "homepage": "https://github.com/Shiplico"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "shopware/core": "~6.7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Shiplico\\Shopware\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Shiplico\\Shopware\\ShiplicoShopware",
+        "label": {
+            "en-GB": "Shiplico"
+        },
+        "description": {
+            "en-GB": "Sends the paid orders to Shiplico and writes the tracking numbers in them."
+        },
+        "manufacturerLink": {
+            "en-GB": "https://github.com/Shiplico"
+        },
+        "supportLink": {
+            "en-GB": "https://github.com/Shiplico/shiplico-shopware/issues"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false,
+            "symfony/runtime": true
+        },
+        "sort-packages": true
+    }
+}
