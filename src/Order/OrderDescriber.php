@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware\Order;
 
+use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
 use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Framework\Context;
@@ -18,12 +19,36 @@ final readonly class OrderDescriber
      */
     public function describe(OrderEntity $order, OrderDeliveryEntity $delivery, Context $context): array
     {
+        $weight = $this->weigh($order);
+
         return array_filter([
             'reference' => (string) $order->getOrderNumber(),
             'deliveryMode' => (string) $delivery->getShippingMethod()?->getTranslation('name'),
+            'weight' => $weight,
+            'weightUnit' => $weight === null ? null : 'kg',
             'placedAt' => $order->getOrderDateTime()->format(\DATE_ATOM),
             'recipient' => $this->describeRecipient($order, $delivery),
         ], static fn (mixed $value): bool => $value !== null);
+    }
+
+    /**
+     * Adds the weights of the products. One unknown weight makes the total unknown, never too low.
+     */
+    private function weigh(OrderEntity $order): ?string
+    {
+        $total = 0.0;
+        foreach ($order->getLineItems() ?? [] as $item) {
+            if ($item->getType() !== LineItem::PRODUCT_LINE_ITEM_TYPE || ($item->getPayload()['productType'] ?? null) === 'digital') {
+                continue;
+            }
+            $weight = $item->getProduct()?->getWeight() ?? 0.0;
+            if ($weight <= 0) {
+                return null;
+            }
+            $total += $weight * $item->getQuantity();
+        }
+
+        return $total > 0 ? rtrim(rtrim(number_format($total, 6, '.', ''), '0'), '.') : null;
     }
 
     /**
