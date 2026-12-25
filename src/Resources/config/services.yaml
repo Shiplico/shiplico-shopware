@@ -6,6 +6,7 @@ services:
     Shiplico\Shopware\:
         resource: ../../
         exclude:
+            - ../../Event
             - ../../Message
             - ../../Resources
             - ../../Settings/ConnectionException.php

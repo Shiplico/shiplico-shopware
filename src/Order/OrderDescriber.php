@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware\Order;
 
+use Psr\EventDispatcher\EventDispatcherInterface;
+use Shiplico\Shopware\Event\OrderDescribed;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
 use Shopware\Core\Checkout\Order\OrderEntity;
@@ -14,6 +16,11 @@ use Shopware\Core\Framework\Context;
  */
 final readonly class OrderDescriber
 {
+    public function __construct(
+        private EventDispatcherInterface $dispatcher,
+    ) {
+    }
+
     /**
      * @return array{reference: string, ...}
      */
@@ -21,14 +28,17 @@ final readonly class OrderDescriber
     {
         $weight = $this->weigh($order);
 
-        return array_filter([
+        $event = new OrderDescribed($order, $context, array_filter([
             'reference' => (string) $order->getOrderNumber(),
             'deliveryMode' => (string) $delivery->getShippingMethod()?->getTranslation('name'),
             'weight' => $weight,
             'weightUnit' => $weight === null ? null : 'kg',
             'placedAt' => $order->getOrderDateTime()->format(\DATE_ATOM),
             'recipient' => $this->describeRecipient($order, $delivery),
-        ], static fn (mixed $value): bool => $value !== null);
+        ], static fn (mixed $value): bool => $value !== null));
+        $this->dispatcher->dispatch($event);
+
+        return $event->data;
     }
 
     /**
