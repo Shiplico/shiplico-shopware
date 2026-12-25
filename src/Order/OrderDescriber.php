@@ -33,6 +33,8 @@ final readonly class OrderDescriber
     {
         $address = $delivery->getShippingOrderAddress();
         $country = $address?->getCountry()?->getIso();
+        // Shopware writes "US-NY".
+        $state = \in_array($country, ['US', 'CA'], true) ? substr((string) $address->getCountryState()?->getShortCode(), 3) : null;
 
         return array_filter([
             'name' => trim($address?->getFirstName() . ' ' . $address?->getLastName()),
@@ -41,6 +43,7 @@ final readonly class OrderDescriber
             'line2' => $address?->getAdditionalAddressLine1(),
             'postalCode' => $address?->getZipcode(),
             'city' => $address?->getCity(),
+            'state' => $state,
             'country' => $country,
             'phone' => $address?->getPhoneNumber(),
             'email' => $order->getOrderCustomer()?->getEmail(),
