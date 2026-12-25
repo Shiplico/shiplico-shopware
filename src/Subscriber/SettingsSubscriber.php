@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shiplico\Shopware\Subscriber;
 
 use Shiplico\Exception\ExceptionInterface;
+use Shiplico\Exception\NotFoundException;
 use Shiplico\ShiplicoClient;
 use Shiplico\Shopware\Settings\ClientFactory;
 use Shiplico\Shopware\Settings\ConnectionException;
@@ -24,6 +25,7 @@ final readonly class SettingsSubscriber
 
     public function __construct(
         private ClientFactory $clients,
+        private Settings $settings,
         private UrlGeneratorInterface $urls,
         #[Autowire('%env(APP_URL)%')]
         private string $shopUrl,
@@ -56,6 +58,17 @@ final readonly class SettingsSubscriber
         $salesChannelId = $event->getSalesChannelId();
         $path = $this->urls->generate('api.action.shiplico.webhook', ['salesChannelId' => $salesChannelId]);
         $endpoint = ['url' => rtrim($this->shopUrl, '/') . $path, 'events' => self::EVENTS];
+
+        $id = $this->settings->webhookId($salesChannelId);
+        if ($id !== '') {
+            try {
+                $shiplico->webhookEndpoints->update($id, $endpoint);
+
+                return;
+            } catch (NotFoundException) {
+                // The address was deleted in Shiplico, or the key opens another shop.
+            }
+        }
 
         $created = $shiplico->webhookEndpoints->create($endpoint);
         $event->setValue(Settings::WEBHOOK_ID, $created->id);
