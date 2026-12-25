@@ -22,6 +22,28 @@ final readonly class OrderDescriber
             'reference' => (string) $order->getOrderNumber(),
             'deliveryMode' => (string) $delivery->getShippingMethod()?->getTranslation('name'),
             'placedAt' => $order->getOrderDateTime()->format(\DATE_ATOM),
+            'recipient' => $this->describeRecipient($order, $delivery),
         ], static fn (mixed $value): bool => $value !== null);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function describeRecipient(OrderEntity $order, OrderDeliveryEntity $delivery): array
+    {
+        $address = $delivery->getShippingOrderAddress();
+        $country = $address?->getCountry()?->getIso();
+
+        return array_filter([
+            'name' => trim($address?->getFirstName() . ' ' . $address?->getLastName()),
+            'company' => $address?->getCompany(),
+            'line1' => $address?->getStreet(),
+            'line2' => $address?->getAdditionalAddressLine1(),
+            'postalCode' => $address?->getZipcode(),
+            'city' => $address?->getCity(),
+            'country' => $country,
+            'phone' => $address?->getPhoneNumber(),
+            'email' => $order->getOrderCustomer()?->getEmail(),
+        ], static fn (?string $value): bool => $value !== null && trim($value) !== '');
     }
 }
