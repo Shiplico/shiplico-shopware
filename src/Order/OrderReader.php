@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware\Order;
 
+use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
+use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryStates;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStates;
 use Shopware\Core\Checkout\Order\OrderCollection;
 use Shopware\Core\Checkout\Order\OrderEntity;
@@ -46,5 +48,19 @@ final readonly class OrderReader
         }
 
         return false;
+    }
+
+    /**
+     * Gives the delivery that waits for its parcel. Shopware can add a second delivery that only holds a discount.
+     */
+    public function waitingDelivery(OrderEntity $order): ?OrderDeliveryEntity
+    {
+        foreach ($order->getDeliveries() ?? [] as $delivery) {
+            if ($delivery->getShippingCosts()->getTotalPrice() >= 0 && $delivery->getStateMachineState()?->getTechnicalName() === OrderDeliveryStates::STATE_OPEN) {
+                return $delivery;
+            }
+        }
+
+        return null;
     }
 }
