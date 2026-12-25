@@ -7,4 +7,5 @@ services:
         resource: ../../
         exclude:
             - ../../Resources
+            - ../../Settings/ConnectionException.php
             - ../../ShiplicoShopware.php
