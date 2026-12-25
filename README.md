@@ -29,3 +29,24 @@ The plugin checks the key. It then asks Shiplico to send the tracking numbers to
 4. You create the label in Shiplico. The plugin writes the tracking number and gives the delivery the status **Shipped**. The [flows](https://docs.shopware.com/en/shopware-6-en/settings/shop/flow-builder) of your shop tell the buyer.
 
 A digital product is not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop. If an order leaves in several parcels, only the first number goes to Shopware.
+
+## Pickup points
+
+Shopware has no field for a pickup point. If another plugin of your shop saves one, add it with a listener:
+
+```php
+use Shiplico\Shopware\Event\OrderDescribed;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+
+#[AsEventListener]
+final class PickupPointListener
+{
+    public function __invoke(OrderDescribed $event): void
+    {
+        $event->data['pickupPoint'] = $event->order->getCustomFieldsValue('pickup_point');
+        $event->data['pickupNetwork'] = 'mondial_relay';
+    }
+}
+```
+
+`pickupPoint` has six digits. `pickupNetwork` is `colissimo` or `mondial_relay`. The listener can change every field of the order. The page "API" of the Shiplico documentation lists the fields.
