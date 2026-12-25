@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Shiplico\Shopware\Order;
 
+use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStates;
 use Shopware\Core\Checkout\Order\OrderCollection;
 use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Framework\Context;
@@ -34,5 +35,16 @@ final readonly class OrderReader
 
         // A variant takes the weight of its product.
         return $context->enableInheritance(fn (Context $context): ?OrderEntity => $this->orderRepository->search($criteria, $context)->getEntities()->first());
+    }
+
+    public function isPaid(OrderEntity $order): bool
+    {
+        foreach ($order->getTransactions() ?? [] as $transaction) {
+            if ($transaction->getStateMachineState()?->getTechnicalName() === OrderTransactionStates::STATE_PAID) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
