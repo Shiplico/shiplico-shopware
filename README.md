@@ -2,7 +2,10 @@
 
 [![CI](https://github.com/Shiplico/shiplico-shopware/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-shopware/actions/workflows/ci.yml)
 
-This Shopware 6 plugin sends the paid orders of your shop to [Shiplico](https://github.com/Shiplico) and writes the tracking numbers in them.
+This plugin connects a Shopware 6 shop to [Shiplico](https://github.com/Shiplico). It covers the two parts of a delivery:
+
+- **At the checkout**: your buyers see the carriers of the shop, with the price for their address and the weight of their cart.
+- **After the payment**: Shiplico gets the order, checks the address and makes the label. The tracking number arrives in the order. The buyer can choose a pickup point on a map.
 
 ## Requirements
 
@@ -19,9 +22,24 @@ This Shopware 6 plugin sends the paid orders of your shop to [Shiplico](https://
 4. In the administration, open **Extensions > My extensions**, click **Upload extension** and choose the archive. Install the plugin, then activate it.
 5. Open the configuration of the plugin, paste the key, then save.
 
-The plugin checks the key. It then asks Shiplico to send the tracking numbers to the shop. If a sales channel has its own shop in Shiplico, choose this sales channel in the configuration and give its key.
+The plugin checks the key. It then asks Shiplico to send the tracking numbers and the changes of the delivery modes to the shop. If a sales channel has its own shop in Shiplico, choose this sales channel in the configuration and give its key.
 
-## How it works
+## Carriers at the checkout
+
+You write the delivery modes once, in Shiplico: a name, a carrier, a delay, and a price for each country and weight. To show a mode in Shopware:
+
+1. In Shiplico, open **Delivery modes** and create the mode.
+2. In Shopware, open **Settings > Shipping** and create a shipping method, or open one that exists.
+3. Under **Custom fields > Shiplico**, choose the delivery mode.
+4. Give the shipping method to the sales channel, as for every other method.
+
+Shopware asks for a price matrix in the shipping method. The plugin ignores this matrix when a delivery mode is chosen.
+
+The price follows the country and the postal code of the buyer, the weight of the cart and the price of the products after the discounts. It includes the taxes, and Shopware calculates their amount. The checkout hides a mode that has no price for the country, that does not accept the weight, or that has another currency than the cart. A product without a weight counts as zero, so give a weight to every product.
+
+The plugin keeps a copy of the modes for one day. When you change a mode in Shiplico, the shop reads the modes again after a few seconds. If Shiplico does not answer, the checkout uses the copy.
+
+## After the payment
 
 1. The payment of an order gets the status **Paid**. The plugin puts the order in the queue of Shopware, so the checkout never waits for Shiplico.
 2. The worker of your shop sends the order. If Shiplico does not answer, the plugin tries again every 30 minutes.

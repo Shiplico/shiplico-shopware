@@ -1,10 +1,10 @@
 {
     "name": "shiplico/shiplico-shopware",
-    "description": "Shopware plugin that sends the orders to Shiplico and writes the tracking numbers in them",
+    "description": "Shopware plugin that shows the carriers of Shiplico at the checkout, sends the orders and writes the tracking numbers in them",
     "version": "0.1.0",
     "type": "shopware-platform-plugin",
     "license": "MIT",
-    "keywords": ["shopware", "shiplico", "shipping", "tracking"],
+    "keywords": ["shopware", "shiplico", "shipping", "checkout", "carriers", "tracking"],
     "authors": [
         {
             "name": "Shiplico",
@@ -34,8 +34,8 @@
             "en-GB": "Shiplico"
         },
         "description": {
-            "de-DE": "Sendet die bezahlten Bestellungen an Shiplico und trägt die Sendungsnummern ein.",
-            "en-GB": "Sends the paid orders to Shiplico and writes the tracking numbers in them."
+            "de-DE": "Zeigt Ihre Versanddienstleister mit ihren Preisen im Checkout, sendet die bezahlten Bestellungen an Shiplico und trägt die Sendungsnummern ein.",
+            "en-GB": "Shows your carriers with their prices at the checkout, sends the paid orders to Shiplico and writes the tracking numbers in them."
         },
         "manufacturerLink": {
             "de-DE": "https://github.com/Shiplico",
