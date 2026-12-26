@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shiplico\Shopware\Order;
 
 use Psr\EventDispatcher\EventDispatcherInterface;
+use Shiplico\Shopware\Delivery\LinkedModes;
 use Shiplico\Shopware\Event\OrderDescribed;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
 use Shopware\Core\Checkout\Cart\Price\Struct\CalculatedPrice;
@@ -12,6 +13,7 @@ use Shopware\Core\Checkout\Cart\Price\Struct\CartPrice;
 use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
 use Shopware\Core\Checkout\Order\Aggregate\OrderLineItem\OrderLineItemEntity;
 use Shopware\Core\Checkout\Order\OrderEntity;
+use Shopware\Core\Checkout\Shipping\ShippingMethodEntity;
 use Shopware\Core\Framework\Context;
 
 /**
@@ -21,6 +23,7 @@ final readonly class OrderDescriber
 {
     public function __construct(
         private EventDispatcherInterface $dispatcher,
+        private ?LinkedModes $modes = null,
     ) {
     }
 
@@ -34,7 +37,7 @@ final readonly class OrderDescriber
 
         $event = new OrderDescribed($order, $context, array_filter([
             'reference' => (string) $order->getOrderNumber(),
-            'deliveryMode' => (string) $delivery->getShippingMethod()?->getTranslation('name'),
+            'deliveryMode' => $this->nameDelivery($delivery->getShippingMethod(), $order->getSalesChannelId()),
             'weight' => $weight,
             'weightUnit' => $weight === null ? null : 'kg',
             'placedAt' => $order->getOrderDateTime()->format(\DATE_ATOM),
@@ -48,6 +51,16 @@ final readonly class OrderDescriber
         $this->dispatcher->dispatch($event);
 
         return $event->data;
+    }
+
+    /**
+     * The merchant can give another name to the shipping method of a delivery mode, but Shiplico only knows its own.
+     */
+    private function nameDelivery(?ShippingMethodEntity $method, string $salesChannelId): string
+    {
+        $mode = $method === null ? null : $this->modes?->find($method, $salesChannelId);
+
+        return $mode->name ?? (string) $method?->getTranslation('name');
     }
 
     /**
