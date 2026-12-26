@@ -12,6 +12,7 @@ use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 
 final readonly class OrderReader
 {
@@ -25,7 +26,20 @@ final readonly class OrderReader
 
     public function find(string $id, Context $context): ?OrderEntity
     {
-        $criteria = (new Criteria([$id]))->addAssociations([
+        return $this->search(new Criteria([$id]), $context);
+    }
+
+    /**
+     * The code is in the link that Shopware gives to the buyer.
+     */
+    public function findByDeepLinkCode(string $code, Context $context): ?OrderEntity
+    {
+        return $this->search((new Criteria())->addFilter(new EqualsFilter('deepLinkCode', $code)), $context);
+    }
+
+    private function search(Criteria $criteria, Context $context): ?OrderEntity
+    {
+        $criteria->addAssociations([
             'currency',
             'deliveries.shippingMethod',
             'deliveries.shippingOrderAddress.country',
