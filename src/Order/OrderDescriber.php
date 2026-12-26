@@ -30,6 +30,7 @@ final readonly class OrderDescriber
     public function describe(OrderEntity $order, OrderDeliveryEntity $delivery, Context $context): array
     {
         $weight = $this->weigh($order);
+        $choice = PickupPoints::choice($order);
 
         $event = new OrderDescribed($order, $context, array_filter([
             'reference' => (string) $order->getOrderNumber(),
@@ -41,6 +42,8 @@ final readonly class OrderDescriber
             'articles' => $this->describeArticles($order),
             'currency' => $order->getCurrency()?->getIsoCode(),
             'shippingPrice' => self::cents(self::net($delivery->getShippingCosts(), $order)),
+            'pickupPoint' => $choice['point'] ?? null,
+            'pickupNetwork' => $choice['network'] ?? null,
         ], static fn (mixed $value): bool => $value !== null));
         $this->dispatcher->dispatch($event);
 
