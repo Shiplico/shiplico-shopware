@@ -6,7 +6,9 @@ namespace Shiplico\Shopware;
 
 use Shiplico\Exception\ExceptionInterface;
 use Shiplico\ShiplicoClient;
+use Shiplico\Shopware\Delivery\DeliveryModeField;
 use Shiplico\Shopware\Settings\Settings;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
@@ -25,6 +27,11 @@ final class ShiplicoShopware extends Plugin
         $config = $this->container?->get(SystemConfigService::class);
         if ($uninstallContext->keepUserData() || !$config instanceof SystemConfigService) {
             return;
+        }
+
+        $fields = $this->container->get('custom_field_set.repository');
+        if ($fields instanceof EntityRepository) {
+            $fields->delete([['id' => DeliveryModeField::id()]], $uninstallContext->getContext());
         }
 
         $key = $config->getString(Settings::API_KEY);
