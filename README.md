@@ -30,6 +30,8 @@ The plugin checks the key. It then asks Shiplico to send the tracking numbers to
 
 A digital product is not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop. If an order leaves in several parcels, only the first number goes to Shopware.
 
+For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
+
 ## Pickup points
 
 Shopware has no field for a pickup point. If another plugin of your shop saves one, add it with a listener:
