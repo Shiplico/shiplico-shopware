@@ -1,5 +1,8 @@
 {
     "shiplico": {
+        "delivery": {
+            "free": "Kostenlos"
+        },
         "pickupPoint": {
             "title": "Ihr Abholpunkt",
             "explanation": "Wählen Sie, wo Sie Ihr Paket abholen möchten.",

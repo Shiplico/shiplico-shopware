@@ -1,5 +1,8 @@
 {
     "shiplico": {
+        "delivery": {
+            "free": "Free"
+        },
         "pickupPoint": {
             "title": "Your pickup point",
             "explanation": "Choose where you want to collect your parcel.",

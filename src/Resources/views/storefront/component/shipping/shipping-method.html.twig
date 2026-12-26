@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/component/shipping/shipping-method.html.twig' %}
+
+{% block component_shipping_method_description %}
+    {{ parent() }}
+    {% set delivery = shipping.extensions.shiplicoDelivery %}
+    {% if delivery %}
+        <p class="shiplico-delivery mb-0">
+            <strong>{{ delivery.price > 0 ? delivery.price|currency : 'shiplico.delivery.free'|trans|sw_sanitize }}</strong>
+            <span class="text-muted">{{ [delivery.carrier, delivery.description]|filter(text => text)|join(' · ') }}</span>
+        </p>
+    {% endif %}
+{% endblock %}

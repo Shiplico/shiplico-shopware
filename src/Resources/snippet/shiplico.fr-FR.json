@@ -1,5 +1,8 @@
 {
     "shiplico": {
+        "delivery": {
+            "free": "Gratuit"
+        },
         "pickupPoint": {
             "title": "Votre point relais",
             "explanation": "Choisissez où vous voulez retirer votre colis.",
