@@ -26,6 +26,7 @@ final readonly class OrderReader
     public function find(string $id, Context $context): ?OrderEntity
     {
         $criteria = (new Criteria([$id]))->addAssociations([
+            'currency',
             'deliveries.shippingMethod',
             'deliveries.shippingOrderAddress.country',
             'deliveries.shippingOrderAddress.countryState',
