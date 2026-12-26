@@ -1,0 +1,18 @@
+{
+    "shiplico": {
+        "pickupPoint": {
+            "title": "Ihr Abholpunkt",
+            "explanation": "Wählen Sie, wo Sie Ihr Paket abholen möchten.",
+            "postalCode": "Postleitzahl",
+            "search": "Suchen",
+            "map": "Karte der Abholpunkte",
+            "points": "Abholpunkte",
+            "empty": "Hier ist kein Abholpunkt geöffnet. Versuchen Sie eine andere Postleitzahl.",
+            "save": "Diesen Punkt wählen",
+            "saved": "Ihr Paket geht an diesen Punkt",
+            "change": "Punkt ändern",
+            "late": "Ihr Paket wird bereits vorbereitet, der Punkt kann nicht mehr geändert werden. Wenden Sie sich an den Shop.",
+            "failure": "Die Abholpunkte sind nicht verfügbar. Versuchen Sie es in einigen Minuten erneut."
+        }
+    }
+}
