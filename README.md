@@ -34,7 +34,19 @@ For a parcel that needs a customs declaration, the plugin also sends the product
 
 ## Pickup points
 
-Shopware has no field for a pickup point. If another plugin of your shop saves one, add it with a listener:
+The buyer chooses the point after the order, in a list and on a map. The block appears in the page that thanks the buyer and in the details of the order in the account. To use it:
+
+1. In Shiplico, select a carrier with pickup points under **Carriers**: Mondial Relay, Chronopost or GLS.
+2. In Shopware, create a shipping method, for example "Pickup point".
+3. In Shiplico, create a delivery rule that links the name of this method to the service with pickup points.
+
+The block appears only for the orders whose rule goes to a pickup point. The buyer can search with another postal code, and can change the point until you create the label or put the order in a batch. Its texts are in English, German and French.
+
+The map comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) and needs no key. OpenStreetMap receives the IP address of the buyer, so name it in the privacy policy of the shop. OpenStreetMap can block a shop with a lot of visits: such a shop types the address of another provider in the settings of the plugin. The map uses [Leaflet](https://leafletjs.com), under the BSD 2-Clause license.
+
+A shop without the Storefront of Shopware has no block. Its own pages can call `/pickup-points` of the API of Shiplico from their server.
+
+If another plugin of your shop already saves a pickup point, the block does not appear. Give the point to Shiplico with a listener:
 
 ```php
 use Shiplico\Shopware\Event\OrderDescribed;
