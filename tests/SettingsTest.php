@@ -29,7 +29,7 @@ final class SettingsTest extends ShopTestCase
         self::assertSame([
             'method' => 'POST',
             'path' => '/webhook-endpoints',
-            'body' => ['url' => 'https://shop.example.com/api/_action/shiplico/webhook', 'events' => ['label.created']],
+            'body' => ['url' => 'https://shop.example.com/api/_action/shiplico/webhook', 'events' => ['label.created', 'delivery_modes.updated']],
         ], $this->shiplico->calls[0]);
         self::assertSame(FakeShiplico::SECRET, $event->getConfig()[Settings::WEBHOOK_SECRET]);
     }

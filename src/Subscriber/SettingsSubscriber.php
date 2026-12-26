@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 #[AsEventListener]
 final readonly class SettingsSubscriber
 {
-    private const EVENTS = ['label.created'];
+    private const EVENTS = ['label.created', 'delivery_modes.updated'];
 
     public function __construct(
         private ClientFactory $clients,

@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Shiplico\Shopware\Controller;
 
 use Shiplico\Exception\SignatureVerificationException;
+use Shiplico\Shopware\Message\RefreshDeliveryModes;
 use Shiplico\Shopware\Message\ShipOrder;
 use Shiplico\Shopware\Settings\Settings;
 use Shiplico\Webhook;
+use Shiplico\WebhookEvent;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -40,6 +42,12 @@ final readonly class WebhookController
             $event = Webhook::constructEvent($request->getContent(), $headers, $this->settings->webhookSecret($salesChannelId));
         } catch (SignatureVerificationException) {
             return new Response(status: Response::HTTP_UNAUTHORIZED);
+        }
+
+        if ($event->type === WebhookEvent::DELIVERY_MODES_UPDATED) {
+            $this->bus->dispatch(new RefreshDeliveryModes());
+
+            return new Response(status: Response::HTTP_NO_CONTENT);
         }
 
         $parcel = $event->data;

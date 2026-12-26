@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Shiplico\Shopware\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use Shiplico\Shopware\Message\RefreshDeliveryModes;
 use Shiplico\Shopware\Message\ShipOrder;
 use Shiplico\Shopware\MessageHandler\ShipOrderHandler;
 use Shiplico\Shopware\Order\OrderReader;
@@ -49,6 +50,12 @@ final class WebhookTest extends ShopTestCase
         yield 'specimen' => ['label.created', ['simulated' => true]];
         yield 'return' => ['return.created', ['isReturn' => true]];
         yield 'test' => ['ping', []];
+    }
+
+    public function testReadsTheDeliveryModesAgain(): void
+    {
+        self::assertSame(204, $this->receive('delivery_modes.updated'));
+        self::assertCount(1, $this->queued(RefreshDeliveryModes::class));
     }
 
     public function testRefusesAWrongSignature(): void
