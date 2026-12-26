@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/page/account/order-history/order-detail.html.twig' %}
+
+{% block page_account_order_documents_table %}
+    {% sw_include '@ShiplicoShopware/storefront/component/shiplico/pickup-point.html.twig' with {order: order} %}
+    {{ parent() }}
+{% endblock %}

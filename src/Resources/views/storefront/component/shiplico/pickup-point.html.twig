@@ -1,0 +1,16 @@
+{% block component_shiplico_pickup_point %}
+    {% set texts = {} %}
+    {% for key in ['title', 'explanation', 'postalCode', 'search', 'map', 'points', 'empty', 'save', 'saved', 'change', 'late', 'failure'] %}
+        {% set texts = texts|merge({(key): ('shiplico.pickupPoint.' ~ key)|trans}) %}
+    {% endfor %}
+    <link rel="stylesheet" href="{{ asset('bundles/shiplicoshopware/leaflet/leaflet.css', 'asset') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/shiplicoshopware/pickup-point.css', 'asset') }}">
+    <div hidden
+        data-shiplico-pickup-point="{{ path('frontend.shiplico.pickup-points', {deepLinkCode: order.deepLinkCode}) }}"
+        data-texts="{{ texts|json_encode }}"
+        data-tiles="{{ config('ShiplicoShopware.config.mapTiles') }}"
+        data-attribution="{{ config('ShiplicoShopware.config.mapAttribution') }}"
+    ></div>
+    <script src="{{ asset('bundles/shiplicoshopware/leaflet/leaflet.js', 'asset') }}" defer></script>
+    <script src="{{ asset('bundles/shiplicoshopware/pickup-point.js', 'asset') }}" defer></script>
+{% endblock %}
