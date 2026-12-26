@@ -61,7 +61,10 @@ final class OrderTest extends ShopTestCase
         $this->send($id);
 
         $call = $this->shiplico->calls[0];
-        unset($call['body']['deliveryMode']);
+        $articles = array_map(static fn (array $article): array => array_diff_key($article, ['reference' => 0]), $call['body']['articles']);
+        self::assertEqualsCanonicalizing([['name' => 'Product', 'quantity' => 2, 'unitPrice' => 500, 'weight' => 800], ['name' => 'Product', 'quantity' => 2, 'unitPrice' => 500, 'weight' => 250]], $articles);
+        self::assertSame(['EUR', 1000], [$call['body']['currency'], $call['body']['shippingPrice']]);
+        unset($call['body']['deliveryMode'], $call['body']['articles'], $call['body']['currency'], $call['body']['shippingPrice']);
         self::assertSame([
             'method' => 'PUT',
             'path' => '/orders/' . $id,
