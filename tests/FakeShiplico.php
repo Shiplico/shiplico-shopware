@@ -19,6 +19,9 @@ final class FakeShiplico implements ClientInterface
     /** @var list<array{method: string, path: string, body: mixed, query?: string}> */
     public array $calls = [];
 
+    /** @var list<array<string, mixed>> */
+    public array $modes = [];
+
     /** @var list<int> */
     public array $statuses = [];
 
@@ -30,6 +33,7 @@ final class FakeShiplico implements ClientInterface
 
         $body = match (true) {
             str_starts_with($path, '/pickup-points') => ['member' => [['id' => '066974', 'network' => 'mondial_relay', 'name' => 'Corner Shop', 'address' => '8 Test Street', 'postalCode' => '78701', 'city' => 'Austin', 'latitude' => 30.27, 'longitude' => -97.74]], 'totalItems' => 1],
+            $path === '/delivery-modes' => ['member' => $this->modes, 'totalItems' => \count($this->modes)],
             str_starts_with($path, '/orders') => ['id' => '7', 'reference' => '10007', 'status' => 'ready', 'problems' => [], 'parcels' => [], 'placedAt' => '2026-12-25T10:00:00+00:00', 'importedAt' => '2026-12-25T10:00:00+00:00'],
             'GET' === $request->getMethod() => ['member' => [], 'totalItems' => 0],
             default => ['id' => '0199f0c5-7d3e-7b1a-9c1d-2f4e6a8b0c1d', 'url' => 'https://shop.example.com', 'events' => ['label.created'], 'paused' => false, 'secret' => self::SECRET],
