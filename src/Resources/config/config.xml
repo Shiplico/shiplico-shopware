@@ -12,4 +12,21 @@
             <helpText lang="de-DE">Öffnen Sie in Shiplico "API keys" und erstellen Sie einen Schlüssel nur für diesen Shop.</helpText>
         </input-field>
     </card>
+    <card>
+        <title>Map of the pickup points</title>
+        <title lang="de-DE">Karte der Abholpunkte</title>
+        <input-field>
+            <name>mapTiles</name>
+            <label>Address of the map images</label>
+            <label lang="de-DE">Adresse der Kartenbilder</label>
+            <placeholder>https://tile.openstreetmap.org/{z}/{x}/{y}.png</placeholder>
+            <helpText>Leave it empty to use OpenStreetMap.</helpText>
+            <helpText lang="de-DE">Leer lassen, um OpenStreetMap zu verwenden.</helpText>
+        </input-field>
+        <input-field>
+            <name>mapAttribution</name>
+            <label>Text that names the author of the map</label>
+            <label lang="de-DE">Text, der den Urheber der Karte nennt</label>
+        </input-field>
+    </card>
 </config>
