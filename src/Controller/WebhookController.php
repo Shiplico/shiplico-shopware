@@ -51,8 +51,7 @@ final readonly class WebhookController
         }
 
         $parcel = $event->data;
-        // The number of a specimen does not exist at the carrier.
-        if ($event->type === 'label.created' && !$parcel['simulated'] && !$parcel['isReturn'] && $parcel['trackingNumber'] !== null) {
+        if ($event->type === 'label.created' && !$parcel['isReturn'] && $parcel['trackingNumber'] !== null) {
             $this->bus->dispatch(new ShipOrder($parcel['order']['id'], $parcel['order']['reference'], $parcel['trackingNumber']));
         }
 

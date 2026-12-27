@@ -46,7 +46,7 @@ The plugin keeps a copy of the modes for one day. When you change a mode in Ship
 3. Shiplico shows what is missing in the order, such as a phone number. You correct the address in the administration, and the plugin sends the order again.
 4. You create the label in Shiplico. The plugin writes the tracking number and gives the delivery the status **Shipped**. The [flows](https://docs.shopware.com/en/shopware-6-en/settings/shop/flow-builder) of your shop tell the buyer.
 
-A digital product is not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. The number of a specimen label never arrives in the shop. If an order leaves in several parcels, only the first number goes to Shopware.
+A digital product is not sent. If a product has no weight, the order goes without a weight: the plugin never invents a weight. If an order leaves in several parcels, only the first number goes to Shopware.
 
 For a parcel that needs a customs declaration, the plugin also sends the products and their prices without the taxes. You type the customs code and the country of origin once for each product in Shiplico.
 
