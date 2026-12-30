@@ -12,7 +12,7 @@ This plugin connects a Shopware 6 shop to [Shiplico](https://github.com/Shiplico
 - Shopware 6.7
 - PHP 8.2 or later
 - A shop in `https://`, to receive the tracking numbers
-- A Shiplico plan that includes the API: Pro, Business or Scale
+- A Shiplico account. Every plan includes the API
 
 ## Installation
 

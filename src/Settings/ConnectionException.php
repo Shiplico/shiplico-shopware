@@ -15,7 +15,7 @@ final class ConnectionException extends HttpException
     {
         $reason = match (true) {
             $previous instanceof AuthenticationException => 'The API key is missing, unknown or revoked.',
-            $previous instanceof PermissionException => 'The plan of the shop does not include the API.',
+            $previous instanceof PermissionException => 'The API refuses the access.',
             default => $previous->getMessage(),
         };
 
