@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1](https://github.com/Shiplico/shiplico-shopware/compare/v0.1.0...v0.1.1) (2026-12-30)
+
+### Bug Fixes
+
+* say that the api refuses the access when the status is 403 ([2a40700](https://github.com/Shiplico/shiplico-shopware/commit/2a4070024cc4f9bd2e26016e019cc645fd9f5713))
+
 ## [0.1.0](https://github.com/Shiplico/shiplico-shopware/compare/v0.0.0...v0.1.0) (2026-12-28)
 
 ### Features
